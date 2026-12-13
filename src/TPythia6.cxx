@@ -67,7 +67,14 @@ For the details about these generators look at Pythia/Jetset manual:
 #include "TClonesArray.h"
 #include "TMCParticle.h"
 #include "TParticle.h"
+#include "ROOT/RVersion.hxx"
+#if ROOT_VERSION_MAJOR > 5 && ROOT_VERSION_MINOR > 40
+// since root v6-42-99 snprintf.h does not exist anymore
+// https://github.com/root-project/root/blob/600aebec4070f462e5378304a8bba2f954b82407/README/ReleaseNotes/v642/index.md?plain=1#L69
+#include <cstdio>
+#else
 #include "snprintf.h"
+#endif
 #include "strlcpy.h"
 
 TPythia6*  TPythia6::fgInstance = nullptr;
